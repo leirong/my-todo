@@ -1,0 +1,107 @@
+// ============================================
+// Theme: CSS Custom Properties
+// ============================================
+
+// Light theme (default)
+:root {
+  // Backgrounds
+  --color-bg-primary: #fafaf9;
+  --color-bg-secondary: #ffffff;
+  --color-bg-tertiary: #f5f5f4;
+  --color-bg-elevated: #ffffff;
+
+  // Text
+  --color-text-primary: #1c1917;
+  --color-text-secondary: #57534e;
+  --color-text-tertiary: #a8a29e;
+  --color-text-inverse: #fafaf9;
+
+  // Borders
+  --color-border: #e7e5e4;
+  --color-border-hover: #d6d3d1;
+
+  // Accent
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-accent-bg: #eff6ff;
+  --color-accent-text: #ffffff;
+
+  // Priority
+  --color-priority-high: #ef4444;
+  --color-priority-high-bg: #fef2f2;
+  --color-priority-medium: #f59e0b;
+  --color-priority-medium-bg: #fffbeb;
+  --color-priority-low: #22c55e;
+  --color-priority-low-bg: #f0fdf4;
+
+  // Semantic
+  --color-success: #22c55e;
+  --color-success-bg: #f0fdf4;
+  --color-danger: #ef4444;
+  --color-danger-hover: #dc2626;
+  --color-danger-bg: #fef2f2;
+
+  // Checkbox
+  --color-checkbox-border: #d6d3d1;
+  --color-checkbox-checked: #2563eb;
+
+  // Shadows
+  --shadow-xs: 0 1px 2px rgba(28, 25, 23, 0.04);
+  --shadow-sm: 0 1px 3px rgba(28, 25, 23, 0.06), 0 1px 2px rgba(28, 25, 23, 0.04);
+  --shadow-md: 0 4px 6px rgba(28, 25, 23, 0.06), 0 2px 4px rgba(28, 25, 23, 0.04);
+  --shadow-lg: 0 10px 15px rgba(28, 25, 23, 0.08), 0 4px 6px rgba(28, 25, 23, 0.04);
+
+  // Overlay
+  --color-overlay: rgba(28, 25, 23, 0.4);
+
+  // Scrollbar
+  --color-scrollbar: #d6d3d1;
+  --color-scrollbar-hover: #a8a29e;
+}
+
+// Dark theme
+[data-theme='dark'] {
+  --color-bg-primary: #0c0a09;
+  --color-bg-secondary: #1c1917;
+  --color-bg-tertiary: #292524;
+  --color-bg-elevated: #292524;
+
+  --color-text-primary: #fafaf9;
+  --color-text-secondary: #a8a29e;
+  --color-text-tertiary: #78716c;
+  --color-text-inverse: #1c1917;
+
+  --color-border: #292524;
+  --color-border-hover: #44403c;
+
+  --color-accent: #3b82f6;
+  --color-accent-hover: #60a5fa;
+  --color-accent-bg: rgba(59, 130, 246, 0.12);
+  --color-accent-text: #ffffff;
+
+  --color-priority-high: #f87171;
+  --color-priority-high-bg: rgba(248, 113, 113, 0.12);
+  --color-priority-medium: #fbbf24;
+  --color-priority-medium-bg: rgba(251, 191, 36, 0.12);
+  --color-priority-low: #4ade80;
+  --color-priority-low-bg: rgba(74, 222, 128, 0.12);
+
+  --color-success: #4ade80;
+  --color-success-bg: rgba(74, 222, 128, 0.12);
+  --color-danger: #f87171;
+  --color-danger-hover: #ef4444;
+  --color-danger-bg: rgba(248, 113, 113, 0.12);
+
+  --color-checkbox-border: #44403c;
+  --color-checkbox-checked: #3b82f6;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.24), 0 1px 2px rgba(0, 0, 0, 0.16);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.24), 0 2px 4px rgba(0, 0, 0, 0.16);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.32), 0 4px 6px rgba(0, 0, 0, 0.16);
+
+  --color-overlay: rgba(0, 0, 0, 0.6);
+
+  --color-scrollbar: #44403c;
+  --color-scrollbar-hover: #57534e;
+}

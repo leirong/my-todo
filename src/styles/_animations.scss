@@ -1,0 +1,18 @@
+// ============================================
+// Shared Keyframe Animation Reference
+// ============================================
+//
+// CSS Modules scopes @keyframes names per file, so each .module.scss
+// must define its own @keyframes locally. This file serves as a central
+// reference for the animation library used across the project.
+//
+// Available animations (copy into .module.scss as needed):
+//
+//   fadeIn         — opacity 0→1, translateY 8px→0
+//   fadeOut        — opacity 1→0, translateY 0→8px
+//   slideOutRight  — opacity 1→0, translateX 0→40px
+//   scaleIn        — opacity 0→1, scale 0.95→1
+//   slideUp        — opacity 0→1, translateY 100%→0
+//   backdropIn     — opacity 0→1
+//   checkStroke    — stroke-dashoffset 24→0
+//   pulse          — scale 1→1.08→1

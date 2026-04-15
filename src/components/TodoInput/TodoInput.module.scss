@@ -1,0 +1,88 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  padding: $space-4;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: $radius-md;
+  box-shadow: var(--shadow-sm);
+  transition: background-color 300ms ease, border-color 300ms ease;
+}
+
+.inputRow {
+  display: flex;
+  gap: $space-3;
+}
+
+.textInput {
+  flex: 1;
+  height: 44px;
+  padding: 0 $space-4;
+  border: 1px solid var(--color-border);
+  border-radius: $radius-sm;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-size: $font-size-base;
+  outline: none;
+  transition: all $transition-fast;
+
+  &::placeholder {
+    color: var(--color-text-tertiary);
+  }
+
+  &:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-accent-bg);
+  }
+}
+
+.priorityRow {
+  display: flex;
+  gap: $space-2;
+}
+
+.priorityPill {
+  flex: 1;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: $radius-sm;
+  background: transparent;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  transition: all $transition-fast;
+  color: var(--color-text-secondary);
+
+  &:hover {
+    border-color: var(--color-border-hover);
+  }
+
+  &.active {
+    border-width: 1.5px;
+  }
+
+  &.high.active {
+    border-color: var(--color-priority-high);
+    background: var(--color-priority-high-bg);
+    color: var(--color-priority-high);
+  }
+
+  &.medium.active {
+    border-color: var(--color-priority-medium);
+    background: var(--color-priority-medium-bg);
+    color: var(--color-priority-medium);
+  }
+
+  &.low.active {
+    border-color: var(--color-priority-low);
+    background: var(--color-priority-low-bg);
+    color: var(--color-priority-low);
+  }
+}

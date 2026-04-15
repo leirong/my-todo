@@ -1,0 +1,15 @@
+@use '../../styles/variables' as *;
+
+.toggle {
+  position: relative;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  &[data-theme='dark'] {
+    transform: rotate(180deg);
+  }
+}

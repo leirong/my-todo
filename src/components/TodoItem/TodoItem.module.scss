@@ -1,0 +1,120 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+// Keyframes must be defined in this file (not imported) because CSS Modules
+// scopes animation names per file. A name defined elsewhere would be hashed
+// differently and fail to match.
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideOutRight {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(40px); }
+}
+
+@keyframes checkStroke {
+  from { stroke-dashoffset: 24; }
+  to   { stroke-dashoffset: 0; }
+}
+
+// --- TodoItem root ---
+.item {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-3 $space-4;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: $radius-md;
+  transition: all $transition-fast;
+  animation: fadeIn 300ms ease both;
+
+  &:hover {
+    border-color: var(--color-border-hover);
+    box-shadow: var(--shadow-xs);
+  }
+
+  // Desktop: hide action buttons until hover
+  @include desktop {
+    .actions {
+      opacity: 0;
+      transition: opacity $transition-fast;
+    }
+
+    &:hover .actions {
+      opacity: 1;
+    }
+  }
+}
+
+// --- Completed state ---
+.completed {
+  .text {
+    text-decoration: line-through;
+    color: var(--color-text-tertiary);
+  }
+}
+
+// --- Delete slide-out animation ---
+.deleting {
+  animation: slideOutRight 200ms ease forwards;
+  pointer-events: none;
+}
+
+// --- Custom checkbox ---
+.checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--color-checkbox-border);
+  border-radius: $radius-sm;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all $transition-fast;
+  padding: 0;
+
+  &:hover {
+    border-color: var(--color-accent);
+  }
+
+  &.checked {
+    background: var(--color-checkbox-checked);
+    border-color: var(--color-checkbox-checked);
+
+    svg {
+      width: 14px;
+      height: 14px;
+      color: #fff;
+    }
+  }
+}
+
+// SVG checkmark stroke-draw animation
+.checkmark {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+  animation: checkStroke 200ms ease forwards;
+}
+
+// --- Todo text ---
+.text {
+  flex: 1;
+  font-size: $font-size-base;
+  color: var(--color-text-primary);
+  word-break: break-word;
+  transition: color $transition-fast;
+}
+
+// --- Edit / Delete buttons ---
+.actions {
+  display: flex;
+  align-items: center;
+  gap: $space-1;
+  flex-shrink: 0;
+}

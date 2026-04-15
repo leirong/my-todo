@@ -1,0 +1,100 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+// --- Editing wrapper: highlighted border + glow ---
+.editItem {
+  padding: $space-3 $space-4;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-accent);
+  border-radius: $radius-md;
+  box-shadow: 0 0 0 3px var(--color-accent-bg);
+  animation: scaleIn 150ms ease;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.input {
+  width: 100%;
+  height: 40px;
+  padding: 0 $space-3;
+  border: 1px solid var(--color-border);
+  border-radius: $radius-sm;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-size: $font-size-base;
+  outline: none;
+  transition: all $transition-fast;
+
+  &:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-accent-bg);
+  }
+}
+
+// Priority pills + save/cancel row
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  flex-wrap: wrap;
+}
+
+.priorities {
+  display: flex;
+  gap: $space-2;
+}
+
+.pill {
+  height: 28px;
+  padding: 0 $space-3;
+  border: 1px solid var(--color-border);
+  border-radius: $radius-full;
+  background: transparent;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  transition: all $transition-fast;
+  color: var(--color-text-secondary);
+
+  &:hover {
+    border-color: var(--color-border-hover);
+  }
+
+  &.active {
+    border-width: 1.5px;
+  }
+
+  &.high.active {
+    border-color: var(--color-priority-high);
+    background: var(--color-priority-high-bg);
+    color: var(--color-priority-high);
+  }
+
+  &.medium.active {
+    border-color: var(--color-priority-medium);
+    background: var(--color-priority-medium-bg);
+    color: var(--color-priority-medium);
+  }
+
+  &.low.active {
+    border-color: var(--color-priority-low);
+    background: var(--color-priority-low-bg);
+    color: var(--color-priority-low);
+  }
+}
+
+.actions {
+  display: flex;
+  gap: $space-2;
+  margin-left: auto;
+}

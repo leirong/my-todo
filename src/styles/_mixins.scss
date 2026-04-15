@@ -1,0 +1,107 @@
+@use 'variables' as *;
+
+// ============================================
+// Responsive Breakpoints (mobile-first)
+// ============================================
+
+@mixin tablet {
+  @media (min-width: $bp-mobile) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: $bp-tablet) {
+    @content;
+  }
+}
+
+@mixin mobile-only {
+  @media (max-width: ($bp-mobile - 1px)) {
+    @content;
+  }
+}
+
+// ============================================
+// Typography
+// ============================================
+
+@mixin heading-xl {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+  letter-spacing: -0.02em;
+
+  @include tablet {
+    font-size: $font-size-3xl;
+  }
+}
+
+@mixin heading-lg {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  letter-spacing: -0.01em;
+}
+
+@mixin body-base {
+  font-size: $font-size-base;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-base;
+}
+
+@mixin body-sm {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-base;
+}
+
+@mixin caption {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-base;
+  color: var(--color-text-tertiary);
+}
+
+// ============================================
+// Layout
+// ============================================
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// ============================================
+// Utilities
+// ============================================
+
+@mixin focus-ring {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

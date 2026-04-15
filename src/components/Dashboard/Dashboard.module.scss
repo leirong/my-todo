@@ -1,0 +1,103 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+// --- Dashboard container ---
+.dashboard {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: $radius-md;
+  overflow: hidden;
+  transition: background-color 300ms ease, border-color 300ms ease;
+}
+
+// --- Collapsible header (mobile only) ---
+.header {
+  @include flex-between;
+  width: 100%;
+  padding: $space-4;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background: var(--color-bg-tertiary);
+  }
+
+  // Tablet+: always expanded, not clickable
+  @include tablet {
+    cursor: default;
+    pointer-events: none;
+
+    .chevron {
+      display: none;
+    }
+  }
+}
+
+.title {
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  color: var(--color-text-primary);
+}
+
+// Expand/collapse chevron icon
+.chevron {
+  width: 18px;
+  height: 18px;
+  color: var(--color-text-tertiary);
+  transition: transform 300ms ease;
+
+  &.open {
+    transform: rotate(180deg);
+  }
+}
+
+// --- Dashboard content area ---
+.content {
+  padding: $space-3 $space-4 $space-4;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  // Mobile: hidden by default, shown when expanded
+  @include mobile-only {
+    display: none;
+
+    &.expanded {
+      display: flex;
+      animation: fadeIn 300ms ease;
+    }
+  }
+
+  // Tablet+: always visible
+  @include tablet {
+    display: flex;
+  }
+}
+
+// 3-column grid for stat cards
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-3;
+}
+
+// Charts row (ring + priority bar)
+.charts {
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+  align-items: center;
+
+  @include tablet {
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: flex-start;
+  }
+}

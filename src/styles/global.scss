@@ -1,0 +1,43 @@
+@use 'reset';
+@use 'themes';
+@use 'animations';
+@use 'variables' as *;
+
+body {
+  font-family: $font-family;
+  font-size: $font-size-base;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-primary);
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+// Custom scrollbar
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-scrollbar);
+  border-radius: $radius-full;
+
+  &:hover {
+    background: var(--color-scrollbar-hover);
+  }
+}
+
+// Firefox scrollbar
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-scrollbar) transparent;
+}
+
+// Selection
+::selection {
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+}

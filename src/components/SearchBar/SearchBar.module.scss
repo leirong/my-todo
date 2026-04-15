@@ -1,0 +1,159 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+// --- SearchBar container ---
+// Mobile:  icon-only by default; expands to full-width overlay on tap.
+// Tablet+: always visible inline with a search icon prefix.
+.searchBar {
+  display: flex;
+  align-items: center;
+  position: relative;
+  height: 36px;
+
+  // --- Mobile behaviour ---
+  @include mobile-only {
+    // Collapsed: input hidden, only icon visible
+    &:not(.expanded) {
+      .input {
+        width: 0;
+        padding: 0;
+        border: none;
+        opacity: 0;
+      }
+
+      .clear {
+        display: none;
+      }
+    }
+
+    // Expanded: overlays the entire header .inner row
+    &.expanded {
+      position: absolute;
+      left: $space-4;             // Match .inner padding
+      right: $space-4;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: $z-dropdown;
+      background: var(--color-bg-secondary);
+      padding: 0 $space-2;
+      border-radius: $radius-sm;
+
+      .input {
+        width: 100%;
+        opacity: 1;
+      }
+
+      .searchIcon {
+        flex-shrink: 0;
+      }
+    }
+  }
+
+  // --- Tablet+ behaviour ---
+  @include tablet {
+    .searchIcon {
+      position: absolute;
+      left: $space-3;
+      pointer-events: none;       // Acts as decoration, not clickable
+    }
+
+    .input {
+      width: 220px;
+      padding-left: $space-10 !important;
+      opacity: 1 !important;
+
+      &:focus {
+        width: 280px;
+      }
+    }
+  }
+}
+
+// --- Magnifying glass icon / toggle button ---
+.searchIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  border-radius: $radius-sm;
+  transition: all $transition-fast;
+  flex-shrink: 0;
+
+  &:hover {
+    color: var(--color-text-primary);
+    background: var(--color-bg-tertiary);
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  @include tablet {
+    width: 18px;
+    height: 18px;
+    cursor: default;
+
+    &:hover {
+      background: transparent;
+    }
+  }
+}
+
+// --- Text input ---
+.input {
+  height: 36px;
+  padding: 0 $space-3;
+  border: 1px solid var(--color-border);
+  border-radius: $radius-sm;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-size: $font-size-sm;
+  transition: all 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+
+  &::placeholder {
+    color: var(--color-text-tertiary);
+  }
+
+  &:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-accent-bg);
+  }
+}
+
+// --- Clear (×) button ---
+.clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  position: absolute;
+  right: $space-2;
+  background: transparent;
+  border: none;
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+  border-radius: $radius-sm;
+  transition: all $transition-fast;
+
+  &:hover {
+    color: var(--color-text-primary);
+    background: var(--color-bg-tertiary);
+  }
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  @include tablet {
+    right: $space-1;
+  }
+}
